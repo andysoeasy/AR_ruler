@@ -1,6 +1,7 @@
 package com.virtualruler.app.ui.screens
 
 import androidx.compose.foundation.*
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -57,7 +58,7 @@ class HistoryViewModel(
     val selection = MutableStateFlow<Set<Long>>(emptySet())
     private val df = SimpleDateFormat("d MMM yyyy, HH:mm", Locale("ru"))
 
-    data class Ui(val items: List<Measurement> = empty(), val total: Int = 0)
+    data class Ui(val items: List<Measurement> = emptyList(), val total: Int = 0)
 
     val ui: StateFlow<Ui> =
         combine(repo.items, query, filter, sort, settings) { items, q0, f, s, st ->
@@ -182,7 +183,7 @@ fun HistoryScreen(onBack: () -> Unit) {
                     }
                     Box {
                         IconButton({ sortMenu = true }) { Icon(Icons.Rounded.Sort, "Сортировка", tint = p.dim) }
-                        DropdownMenu(sortMenu, { sortMenu = false }, containerColor = p.surface) {
+                        DropdownMenu(sortMenu, { sortMenu = false }, modifier = Modifier.background(p.surface)) {
                             HistorySort.entries.forEach { s ->
                                 DropdownMenuItem(
                                     text = { Text(s.label, color = if (s == sort) p.limeText else p.text) },
@@ -285,7 +286,7 @@ fun HistoryScreen(onBack: () -> Unit) {
                             } else {
                                 Box {
                                     IconButton({ menu = true }) { Icon(Icons.Rounded.MoreVert, "Ещё", tint = p.dim) }
-                                    DropdownMenu(menu, { menu = false }, containerColor = p.surface) {
+                                    DropdownMenu(menu, { menu = false }, modifier = Modifier.background(p.surface)) {
                                         DropdownMenuItem(
                                             text = { Text("Открыть", color = p.text) },
                                             onClick = { menu = false; detail = m }

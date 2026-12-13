@@ -8,6 +8,7 @@ import android.opengl.Matrix
 import android.os.Handler
 import android.os.Looper
 import com.google.ar.core.*
+import com.google.ar.core.exceptions.CameraNotAvailableException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.FloatBuffer
@@ -274,11 +275,11 @@ class ArCoreRenderer(
         return false
     }
 
-    private fun trackingHint(r: Camera.TrackingFailureReason?): String = when (r) {
-        Camera.TrackingFailureReason.INSUFFICIENT_LIGHT -> "Недостаточно света — включите вспышку или освещение"
-        Camera.TrackingFailureReason.EXCESSIVE_MOTION -> "Слишком быстрое движение — перемещайте телефон медленнее"
-        Camera.TrackingFailureReason.INSUFFICIENT_FEATURES -> "Мало визуальных деталей — наведите на текстурированную поверхность"
-        Camera.TrackingFailureReason.CAMERA_UNAVAILABLE -> "Камера недоступна"
+    private fun trackingHint(r: TrackingFailureReason?): String = when (r) {
+        TrackingFailureReason.INSUFFICIENT_LIGHT -> "Недостаточно света — включите вспышку или освещение"
+        TrackingFailureReason.EXCESSIVE_MOTION -> "Слишком быстрое движение — перемещайте телефон медленнее"
+        TrackingFailureReason.INSUFFICIENT_FEATURES -> "Мало визуальных деталей — наведите на текстурированную поверхность"
+        TrackingFailureReason.CAMERA_UNAVAILABLE -> "Камера недоступна"
         else -> "Инициализация трекинга… медленно перемещайте телефон"
     }
 

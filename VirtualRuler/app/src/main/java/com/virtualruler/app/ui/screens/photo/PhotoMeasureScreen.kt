@@ -333,9 +333,9 @@ private fun EditorContent(
                             if (changes.count { it.pressed } >= 2) {
                                 multi = true
                                 editor.liveStroke = null; live?.clear()
-                                val z = changes.calculateZoom()
-                                val pan = changes.calculatePan()
-                                val c = changes.calculateCentroid()
+                                val z = event.calculateZoom()
+                                val pan = event.calculatePan()
+                                val c = event.calculateCentroid(useCurrent = false)
                                 editor.applyTransform(z, pan, c)
                                 changes.forEach { it.consume() }
                             } else {
